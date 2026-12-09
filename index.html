@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Video Generator</title>
+    <link rel="stylesheet" href="index.css" />
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script language="javascript" src="main.js" type="text/javascript"></script>
+    <script language="javascript" src="shapes.js" type="text/javascript"></script>
+    <script language="javascript" src="animations.js" type="text/javascript"></script>
+    <script language="javascript" src="index.js" type="text/javascript"></script>
+  </head>
+
+  <body>
+    <div class="menu">
+      <table id="egg" border="0">
+          <tr>
+              <td colspan="7">Shape: </td>
+              <td><input id="shapeLock" type="checkbox"></td>
+          </tr><tr id="shapes">
+              <td colspan="2"><input type="radio" name="shape" value="circle">Circle</td>
+              <td colspan="2"><input type="radio" name="shape" value="square">Square</td>
+              <td colspan="2"><input type="radio" name="shape" value="bezier">Bezier</td>
+          </tr><tr>
+              <td colspan="2">Number: </td>
+              <td colspan="2">Radius: </td>
+              <td colspan="2">Side Length: </td>
+              <td colspan="2">Color: </td>
+          </tr><tr>
+              <td><input id="number" type="number" min="0" max="50" size=10 autocomplete="off"></td>
+              <td><input id="numLock" type="checkbox"></td>
+              <td><input id="radius" type="number" step="1" min="0" max="100" size=10 autocomplete="off"></td>
+              <td><input id="radiusLock" type="checkbox"></td>
+              <td><input id="length" type="number" step="1" min="0" max="100" size=10 autocomplete="off"></td>
+              <td><input id="lengthLock" type="checkbox"></td>
+              <td><input id="color" type="text" size=6 autocomplete="off" onkeypress="matchColor()"></td>
+              <td><input id="colorLock" type="checkbox"></td>
+          </tr><tr>
+              <td colspan=8 class="center">
+                  <button class="small" onclick="design()">Draw</button>
+                  <button class="small" onclick="randomize()">Random</button>
+                  <button class="small" id ="contDraw" onclick="contDesign()">Auto</button>
+                  <button class="small" onclick="erase()">Clear</button>
+                  <button class="small" onclick="goBack()">Back</button>
+              </td>
+          </tr>
+      </table>
+    </div>
+
+    <div class="canvas">
+        <canvas id="myCanvas" width="800px" height="800px"></canvas><br/>
+        Frames per Second: <div id="FPSTextBox"/>
+    </div>
+
+    <script>
+      console.log("Hello, World!");
+    </script>
+  </body>
+</html>
