@@ -11,7 +11,31 @@ document.addEventListener("DOMContentLoaded", function() {
     x = c.width / 2;
     y = c.height / 2;
     randomize();
+
+    // Main();
 });
+
+function Init() {
+    console.log("Init() called");
+    // Set the initial camera position
+    CameraPos.x = 0;
+    CameraPos.y = 0;
+    CameraPos.z = 0;
+
+    // Set the initial canvas size
+    CanvasWidth = ContextHandle.canvas.clientWidth;
+    CanvasHeight = ContextHandle.canvas.clientHeight;
+
+    // Set the initial canvas center
+    CenterX = CanvasWidth / 2;
+    CenterY = CanvasHeight / 2;
+} 
+
+function RenderScene() {
+  console.log("RenderScene() called");
+    randomize();
+    design();
+} 
 
 function design() {
     var shape = getShape();
