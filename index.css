@@ -1,5 +1,6 @@
 * {
     box-sizing: border-box;
+    margin: 0;
 }
 
 body {
@@ -7,13 +8,26 @@ body {
     font-family: Arial, sans-serif;
 }
 
+#page-header {
+    display: flex;
+    justify-content: center;
+    max-width: 1120px;
+    margin: 0 auto 16px;
+}
+
 #view {
-    max-width: 960px;
+    display: flex;
+    flex-direction: row;
+    align-items: stretch;
+    gap: 16px;
+    max-width: 1120px;
     margin: 0 auto;
 }
 
 .controls {
-    margin-bottom: 16px;
+    display: flex;
+    flex: 0 0 320px;
+    flex-direction: column;
 }
 
 .control-heading,
@@ -85,6 +99,8 @@ input[type="text"] {
 }
 
 .canvas-section {
+    flex: 1 1 800px;
+    min-width: 0;
     flex-direction: column;
     align-items: center;
     gap: 8px;
@@ -99,6 +115,21 @@ input[type="text"] {
     gap: 6px;
 }
 
+#instructions {
+    width: 320px;
+    flex: 1 1 auto;
+    min-height: 240px;
+    resize: none;
+    font-family: monospace;
+}
+
+.status-row {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin-top: 8px;
+}
+
 @media (max-width: 760px) {
     .control-grid {
         flex-wrap: wrap;
@@ -106,5 +137,20 @@ input[type="text"] {
 
     .control-field {
         min-width: 200px;
+    }
+
+    #view {
+        flex-direction: column;
+    }
+
+    .controls,
+    .canvas-section {
+        flex: 0 0 auto;
+        width: 100%;
+    }
+
+    #instructions {
+        width: 100%;
+        min-height: 240px;
     }
 }
