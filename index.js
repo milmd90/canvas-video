@@ -19,15 +19,15 @@ function Init() {
 
 function initalizeObjects() {
     const circles = [
-        {size:1, radius:0,  color:{R:255,G:255,B:0}},
-        {size:2, radius:5,  color:{R:255,G:0  ,B:0}},
-        {size:3, radius:10,  color:{R:0  ,G:255,B:0}},
-        {size:4, radius:15,  speed: 2,color:{R:0  ,G:0  ,B:255}},
-        {size:5, radius:20,  color:{R:255,G:0  ,B:0}},
-        {size:6, radius:25, color:{R:255,G:50 ,B:0}},
-        {size:7, radius:49, color:{R:255,G:100,B:0}},
-        {size:8, radius:95.4, color:{R:0  ,G:255,B:255}},
-        {size:9, radius:150,  }
+        {size:1, radius:40, color:{R:255, G:255, B:0}},
+        {size:2, radius:60, color:{R:255,G:0, B:0}},
+        {size:3, radius:80, color:{R:0, G:255, B:0}},
+        {size:4, radius:100, speed: 2, color:{R:0 ,G:0 ,B:255}},
+        {size:5, radius:120, color:{R:255 ,G:0 ,B:0}},
+        {size:6, radius:140, color:{R:255 ,G:50 ,B:0}},
+        {size:7, radius:160, color:{R:255 ,G:100, B:0}},
+        {size:8, radius:180, color:{R:0, G:255, B:255}},
+        {size:9, radius:200 }
     ];
 
     for (let i = 0; i < circles.length; i++) {
