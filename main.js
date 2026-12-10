@@ -156,36 +156,23 @@ function RenderLoop()
 
 
 
-function drawCircle(x, y, size, color) {
-    var f = 1;
-    var d = 2 * Math.pi / f;
-    var r = 2 * size;
-    var l = document.getElementById("length").value / 100 * Math.pi;
-
-
-    // Shortext context handle
+function drawCircle(x, y, size, color) 
+{
     let ctx = BackContextHandle;
 
-    // Save context
     ctx.save();
 
+    const radius = Math.max(Number(size) || 0, 1);
     ctx.beginPath();
-    ctx.arc(x, y, 100, 0, 2*Math.pi);
-    ctx.strokeStyle = color;
-    ctx.stroke();
+    ctx.arc(x, y, radius, 0, 2 * Math.PI);
 
-    ctx.strokeStyle = color;
-    for (n = 0; n < f; n++) {
-        var i = r*Math.sin(d*n);
-        var j = r*Math.cos(d*n);
-        var s = Math.pi/2-d*n;
-
-        ctx.beginPath();
-        ctx.arc(x+i,y+j,r,s-l,s+l);
-        ctx.stroke();
+    if (color !== undefined) {
+        ctx.fillStyle = "rgb(" + color.R + "," + color.G + "," + color.B + ")";
+    } else {
+        ctx.fillStyle = "rgb(0, 0, 0)";
     }
 
-    // Revert context
+    ctx.fill();
     ctx.restore();
 }
 
