@@ -2,7 +2,6 @@ var $canvas;
 var $window;
 var Objects = [];
 var Speed = 1;
-var timer;
 
 $( document ).ready(function() {
     Main();
@@ -18,9 +17,6 @@ function Init() {
 } 
 
 function RenderScene() {
-    //Increment time
-    TotalTime += .01;
-
     // Render the background
     RenderBackground(0,0,0);
 
@@ -34,7 +30,6 @@ function RenderScene() {
         var r       = Objects[n].r;
         var theta   = Objects[n].theta;
         var rev     = Objects[n].rev;
-        var w       = Objects[n].w;
         var color   = Objects[n].c;
 
         // For each vertex point
