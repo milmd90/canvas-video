@@ -1,5 +1,6 @@
 let $canvas;
 let $window;
+const trailMax = 1000000;
 let Trails = [];
 let Objects = [];
 let Speed = 1;
@@ -87,8 +88,8 @@ function updateTrails() {
                 break;
         }
     }
-    if (Trails.length > 1000) {
-        Trails.splice(0, Trails.length - 1000);
+    if (Trails.length > trailMax) {
+        Trails.splice(0, Trails.length - trailMax);
     }   
 }
 
