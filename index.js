@@ -17,21 +17,45 @@ function Init() {
 } 
 
 
-function initalizeObjects() {
-    const circles = [
-        {size:1, radius:40, color:{R:255, G:255, B:0}},
-        {size:2, radius:60, color:{R:255,G:0, B:0}},
-        {size:3, radius:80, color:{R:0, G:255, B:0}},
-        {size:4, radius:100, speed: 2, color:{R:0 ,G:0 ,B:255}},
-        {size:5, radius:120, color:{R:255 ,G:0 ,B:0}},
-        {size:6, radius:140, color:{R:255 ,G:50 ,B:0}},
-        {size:7, radius:160, color:{R:255 ,G:100, B:0}},
-        {size:8, radius:180, color:{R:0, G:255, B:255}},
-        {size:9, radius:200 }
-    ];
+async function initalizeObjects() {
+    try {
+        const response = await fetch("instructions.json");
 
-    for (let i = 0; i < circles.length; i++) {
-        createCircle(circles[i]);
+        if (!response.ok) {
+            throw new Error("Could not load instructions.json: " + response.status);
+        }
+
+        const instructions = await response.json();
+
+        Objects = [];
+
+        if (!Array.isArray(instructions.steps)) {
+            console.warn("instructions.json does not contain a steps array");
+            return;
+        }
+
+        for (const step of instructions.steps) {
+            const stepAction = step.action;
+
+            switch (stepAction) {
+                case "spinning circles": {
+                    if (!step.number) {
+                        throw new Error("Missing 'number' property for spinning circles step");
+                    }
+
+                    for (let i = 0; i < step.number; i++) {
+                        createCircle({});
+                    }
+                    break;
+                }
+
+                default:
+                    console.warn("Unknown instruction type: " + stepAction);
+                    break;
+            }
+        }
+    } catch (error) {
+        console.error(error);
     }
 }
 
