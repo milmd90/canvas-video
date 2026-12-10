@@ -156,13 +156,14 @@ function RenderLoop()
 
 
 
-function drawCircle(x, y, size, color) 
+function drawCircle(xOffset, yOffset, size, color) 
 {
-    let ctx = BackContextHandle;
-
-    ctx.save();
-
+    const x = xOffset + 400;
+    const y = yOffset + 400;
     const radius = Math.max(Number(size) || 0, 1);
+    
+    const ctx = BackContextHandle;
+    ctx.save();
     ctx.beginPath();
     ctx.arc(x, y, radius, 0, 2 * Math.PI);
 

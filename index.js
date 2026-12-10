@@ -17,21 +17,21 @@ function Init() {
 
 
 function initalizeObjects() {
-    let SolarSystem = [
-        {n:"Sun",     size:10.70, radius:0.0,  color:{R:255,G:255,B:0}},
-        {n:"Mercury", size:0.267, radius:1.9,  color:{R:255,G:0  ,B:0}},
-        {n:"Venus",   size:0.664, radius:3.6,  color:{R:0  ,G:255,B:0}},
-        {n:"Earth",   size:0.669, radius:5.0,  color:{R:0  ,G:0  ,B:255}},
-        {n:"Mars",    size:0.371, radius:7.6,  color:{R:255,G:0  ,B:0}},
-        {n:"Jupiter", size:7.658, radius:25.9, color:{R:255,G:50 ,B:0}},
-        {n:"Saturn",  size:6.391, radius:47.5, color:{R:255,G:100,B:0}},
-        {n:"Uranus",  size:2.576, radius:95.4, color:{R:0  ,G:255,B:255}},
-        {n:"Neptune", size:2.494, radius:150,  color:{R:0  ,G:255,B:255}}
+    const circles = [
+        {size:10.70, radius:0.0,  color:{R:255,G:255,B:0}},
+        {size:0.267, radius:1.9,  color:{R:255,G:0  ,B:0}},
+        {size:0.664, radius:3.6,  color:{R:0  ,G:255,B:0}},
+        {size:0.669, radius:5.0,  color:{R:0  ,G:0  ,B:255}},
+        {size:0.371, radius:7.6,  color:{R:255,G:0  ,B:0}},
+        {size:7.658, radius:25.9, color:{R:255,G:50 ,B:0}},
+        {size:6.391, radius:47.5, color:{R:255,G:100,B:0}},
+        {size:2.576, radius:95.4, color:{R:0  ,G:255,B:255}},
+        {size:2.494, radius:150,  color:{R:0  ,G:255,B:255}}
     ];
 
-    for (let i = 0; i < SolarSystem.length; i++) {
-        const planet = SolarSystem[i];
-        const {size, radius, color} = planet;
+    for (let i = 0; i < circles.length; i++) {
+        const circle = circles[i];
+        const {size, radius, color} = circle;
         createCircle(
             size, 
             radius,
@@ -60,8 +60,8 @@ function renderObjects() {
 
         switch (type) {
             case "circle":
-                const xOffset = radius * Math.cos(TotalTime) + 400;
-                const yOffset = radius * Math.sin(TotalTime) + 300;
+                const xOffset = radius * Math.cos(TotalTime);
+                const yOffset = radius * Math.sin(TotalTime);
 
                 drawCircle(xOffset, yOffset, size, color);
                 break;
