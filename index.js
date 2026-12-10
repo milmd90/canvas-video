@@ -14,7 +14,6 @@ function Init() {
     $window = $(window);
 }
 
-
 function startVideo() {
     const instructionsElement = document.getElementById("instructions");
     function UpdateInstructionStatus(message) {
