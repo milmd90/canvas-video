@@ -1,14 +1,14 @@
-var $canvas;
-var $window;
-var Objects = [];
-var Speed = 1;
+let $canvas;
+let $window;
+let Objects = [];
+let Speed = 1;
 
 $( document ).ready(function() {
     Main();
 });
 
 function Init() {
-    //Initialize variables
+    //Initialize letiables
     $canvas = $("#myCanvas");
     $window = $(window);
     CameraPos = {x:0, y:0, z:-100}
@@ -21,26 +21,26 @@ function RenderScene() {
     RenderBackground(0,0,0);
 
     // Create an on-screen point list we will be working with
-    var PointList = new Array();
+    let PointList = new Array();
 
     // For each object
-    for (var n = 0; n < Objects.length; n++) {
-        var CVertex = Objects[n].v;
-        var CFaces  = Objects[n].f;
-        var r       = Objects[n].r;
-        var theta   = Objects[n].theta;
-        var rev     = Objects[n].rev;
-        var color   = Objects[n].c;
+    for (let n = 0; n < Objects.length; n++) {
+        let CVertex = Objects[n].v;
+        let CFaces  = Objects[n].f;
+        let r       = Objects[n].r;
+        let theta   = Objects[n].theta;
+        let rev     = Objects[n].rev;
+        let color   = Objects[n].c;
 
         // For each vertex point
-        for (var i = 0; i < CVertex.length; i++) {
+        for (let i = 0; i < CVertex.length; i++) {
             // The resulting vertex point we are working on
             // Note that we are creating a new object, not making a copy-reference
-            var WorkingVertex = { x:CVertex[i].x, y:CVertex[i].y, z:CVertex[i].z };
+            let WorkingVertex = { x:CVertex[i].x, y:CVertex[i].y, z:CVertex[i].z };
 
             //Adjust for orbit
-            var x = r * Math.cos(theta + rev * TotalTime);
-            var y = r * Math.sin(theta + rev * TotalTime);
+            let x = r * Math.cos(theta + rev * TotalTime);
+            let y = r * Math.sin(theta + rev * TotalTime);
             WorkingVertex.x += x;
             WorkingVertex.y += y;
 
@@ -52,19 +52,19 @@ function RenderScene() {
             // Convert from x,y,z to x,y
             // This is called a projection transform
             // We are projecting from 3D back to 2D
-            var ScreenX = (RatioConst * (WorkingVertex.x)) / WorkingVertex.z;
-            var ScreenY = (RatioConst * (WorkingVertex.y)) / WorkingVertex.z;
+            let ScreenX = (RatioConst * (WorkingVertex.x)) / WorkingVertex.z;
+            let ScreenY = (RatioConst * (WorkingVertex.y)) / WorkingVertex.z;
 
             // Save this on-screen position to render the line locations
             PointList[i] = {x:CenterX + ScreenX, y:CenterY + ScreenY};
         }
 
         // For each face
-        for (var i = 0; i < CFaces.length; i++) {
+        for (let i = 0; i < CFaces.length; i++) {
             // Find the four points we are working on
-            var PointA = PointList[CFaces[i].a];
-            var PointB = PointList[CFaces[i].b];
-            var PointC = PointList[CFaces[i].c];
+            let PointA = PointList[CFaces[i].a];
+            let PointB = PointList[CFaces[i].b];
+            let PointC = PointList[CFaces[i].c];
 
             // Render the face by looking up our vertex list
             RenderFillTriangle(PointA.x, PointA.y, PointB.x, PointB.y, PointC.x, PointC.y, 1, color);
@@ -76,25 +76,32 @@ function RenderScene() {
 
 function makeSolarSystem() {
 
-    var SolarSystem = [
-        {n:"Sun",     s:76.70, r:0.0,  o:0, w:0, c:{R:255,G:255,B:0}},
-        {n:"Mercury", s:0.267, r:1.9,  o:0, w:0, c:{R:255,G:0  ,B:0}},
-        {n:"Venus",   s:0.664, r:3.6,  o:0, w:0, c:{R:0  ,G:255,B:0}},
-        {n:"Earth",   s:0.669, r:5.0,  o:0, w:0, c:{R:0  ,G:0  ,B:255}},
-        {n:"Mars",    s:0.371, r:7.6,  o:0, w:0, c:{R:255,G:0  ,B:0}},
-        {n:"Jupiter", s:7.658, r:25.9, o:0, w:0, c:{R:255,G:50 ,B:0}},
-        {n:"Saturn",  s:6.391, r:47.5, o:0, w:0, c:{R:255,G:100,B:0}},
-        {n:"Uranus",  s:2.576, r:95.4, o:0, w:0, c:{R:0  ,G:255,B:255}},
-        {n:"Neptune", s:2.494, r:150,  o:0, w:0, c:{R:0  ,G:255,B:255}}
+    let SolarSystem = [
+        {n:"Sun",     size:76.70, radius:0.0,  o:0, what:0, color:{R:255,G:255,B:0}},
+        {n:"Mercury", size:0.267, radius:1.9,  o:0, what:0, color:{R:255,G:0  ,B:0}},
+        {n:"Venus",   size:0.664, radius:3.6,  o:0, what:0, color:{R:0  ,G:255,B:0}},
+        {n:"Earth",   size:0.669, radius:5.0,  o:0, what:0, color:{R:0  ,G:0  ,B:255}},
+        {n:"Mars",    size:0.371, radius:7.6,  o:0, what:0, color:{R:255,G:0  ,B:0}},
+        {n:"Jupiter", size:7.658, radius:25.9, o:0, what:0, color:{R:255,G:50 ,B:0}},
+        {n:"Saturn",  size:6.391, radius:47.5, o:0, what:0, color:{R:255,G:100,B:0}},
+        {n:"Uranus",  size:2.576, radius:95.4, o:0, what:0, color:{R:0  ,G:255,B:255}},
+        {n:"Neptune", size:2.494, radius:150,  o:0, what:0, color:{R:0  ,G:255,B:255}}
     ];
 
-    var m = SolarSystem[0].s;
-    for (var i = 0; i < SolarSystem.length; i++) {
-        var b = SolarSystem[i];
-        var r = SolarSystem[i].r;
-        if (i === 0) {o = 0;}
-        else {o = 5*Math.sqrt(m/Math.pow(r,3));}
-        makeSphere(Math.log(b.s+1)/Math.LN10, b.r, 0, Speed*o, Speed*b.w, Math.ceil(Math.log(b.s+1)/Math.LN10), b.c);
+    const sizeofSun = SolarSystem[0].size;
+    for (let i = 0; i < SolarSystem.length; i++) {
+        const planet = SolarSystem[i];
+        const {size, radius, color} = planet;
+        const orbit = (i === 0) ? 0 : 5*Math.sqrt(sizeofSun/Math.pow(radius,3));
+        makeSphere(
+            Math.log(size+1)/Math.LN10, 
+            radius, 
+            0, 
+            Speed*orbit, 
+            Speed*planet.what, 
+            Math.ceil(Math.log(size+1)/Math.LN10), 
+            color
+        );
     }
 }
 
@@ -106,7 +113,7 @@ function makeSolarSystem() {
 
 
 // function design() {
-//     var shape = getShape();
+//     let shape = getShape();
 //     if (shape === "circle"){
 //         drawCircle();
 //     } else if (shape === "square") {
@@ -125,14 +132,14 @@ function makeSolarSystem() {
 //     if (!document.getElementById("radiusLock").checked) document.getElementById("radius").value = Math.ceil(Math.random() * 100);
 //     if (!document.getElementById("lengthLock").checked) document.getElementById("length").value = Math.ceil(Math.random() * 100);
 //     if (!document.getElementById("colorLock").checked) {
-//         var c = document.getElementById("color");
+//         let c = document.getElementById("color");
 //         c.value = getRandomColor();
 //         c.style.color = c.value;
 //     }
 // }
 
 // function contDesign() {
-//     var b = document.getElementById("contDraw");
+//     let b = document.getElementById("contDraw");
 //     if (b.innerHTML === "Auto") {
 //         drawInterval = window.setInterval(function(){
 //             randomize();
@@ -146,18 +153,18 @@ function makeSolarSystem() {
 // }
 
 // function erase() {
-//     var c = document.getElementById("myCanvas");
-//     var ctx = c.getContext("2d");
+//     let c = document.getElementById("myCanvas");
+//     let ctx = c.getContext("2d");
 //     ctx.clearRect(0, 0, document.getElementById("myCanvas").width, document.getElementById("myCanvas").height);
 // }
 
 
 
 // function drawCircle() {
-//     var f = document.getElementById("number").value;
-//     var d = 2 * pi / f;
-//     var r = 2 * document.getElementById("radius").value;
-//     var l = document.getElementById("length").value / 100 * pi;
+//     let f = document.getElementById("number").value;
+//     let d = 2 * pi / f;
+//     let r = 2 * document.getElementById("radius").value;
+//     let l = document.getElementById("length").value / 100 * pi;
 
 //     ctx.beginPath();
 //     ctx.arc(x,y,100,0,2*pi);
@@ -166,9 +173,9 @@ function makeSolarSystem() {
 
 //     ctx.strokeStyle = document.getElementById("color").value;
 //     for (n = 0; n < f; n++) {
-//         var i = r*Math.sin(d*n);
-//         var j = r*Math.cos(d*n);
-//         var s = pi/2-d*n;
+//         let i = r*Math.sin(d*n);
+//         let j = r*Math.cos(d*n);
+//         let s = pi/2-d*n;
 
 //         ctx.beginPath();
 //         ctx.arc(x+i,y+j,r,s-l,s+l);
@@ -177,15 +184,15 @@ function makeSolarSystem() {
 // }
 
 // function drawSquare() {
-//     var f = document.getElementById("number").value;
-//     var d = 2 * pi / f;
-//     var r = 4 * document.getElementById("radius").value;
-//     var l = 2 * document.getElementById("length").value;
+//     let f = document.getElementById("number").value;
+//     let d = 2 * pi / f;
+//     let r = 4 * document.getElementById("radius").value;
+//     let l = 2 * document.getElementById("length").value;
 
 //     ctx.strokeStyle = document.getElementById("color").value;
 //     for (n = 0; n < f; n++) {
-//         var i = r*Math.sin(d*n);
-//         var j = r*Math.cos(d*n);
+//         let i = r*Math.sin(d*n);
+//         let j = r*Math.cos(d*n);
 
 //         ctx.beginPath();
 //         ctx.rect(x+i-l/2,y+j-l/2,l,l);
@@ -194,21 +201,21 @@ function makeSolarSystem() {
 // }
 
 // function drawBezier() {
-//     var f = document.getElementById("number").value;
-//     var d = 2 * pi / f;
-//     var r = 6 * document.getElementById("radius").value;
-//     var l = (4 * (50 - document.getElementById("length").value));
+//     let f = document.getElementById("number").value;
+//     let d = 2 * pi / f;
+//     let r = 6 * document.getElementById("radius").value;
+//     let l = (4 * (50 - document.getElementById("length").value));
 
 //     ctx.strokeStyle = document.getElementById("color").value;
 //     for (n = 0; n < f; n++) {
-//         var i1 = l * Math.sin(d*n);
-//         var j1 = l * Math.cos(d*n);
-//         var i2 = r * Math.sin(d*n);
-//         var j2 = r * Math.cos(d*n);
-//         var i3 = r * Math.sin(d*(n+1));
-//         var j3 = r * Math.cos(d*(n+1));
-//         var i4 = l * Math.sin(d*(n+1));
-//         var j4 = l * Math.cos(d*(n+1));
+//         let i1 = l * Math.sin(d*n);
+//         let j1 = l * Math.cos(d*n);
+//         let i2 = r * Math.sin(d*n);
+//         let j2 = r * Math.cos(d*n);
+//         let i3 = r * Math.sin(d*(n+1));
+//         let j3 = r * Math.cos(d*(n+1));
+//         let i4 = l * Math.sin(d*(n+1));
+//         let j4 = l * Math.cos(d*(n+1));
 
 //         ctx.beginPath();
 //         ctx.moveTo(x+i1,y+j1);
@@ -218,8 +225,8 @@ function makeSolarSystem() {
 // }
 
 // function getShape() {
-//     var s = document.getElementsByName('shape');
-//     for (var i = 0; i < s.length; i++){
+//     let s = document.getElementsByName('shape');
+//     for (let i = 0; i < s.length; i++){
 //         if (s[i].checked){
 //             return s[i].value;
 //         }
@@ -227,7 +234,7 @@ function makeSolarSystem() {
 // }
 
 // function setShape(index) {
-//     var s = document.getElementsByName('shape');
+//     let s = document.getElementsByName('shape');
 //     if (index >= 0 && index < s.length) s[index].checked = true;
 // }
 
@@ -238,9 +245,9 @@ function makeSolarSystem() {
 // }
 
 // function getRandomColor() {
-//     var letters = '0123456789ABCDEF'.split('');
-//     var color = '#';
-//     for (var i = 0; i < 6; i++ ) {
+//     let letters = '0123456789ABCDEF'.split('');
+//     let color = '#';
+//     for (let i = 0; i < 6; i++ ) {
 //         color += letters[Math.floor(Math.random() * 16)];
 //     }
 //     return color;

@@ -21,41 +21,41 @@
 
 ***************************************************************/
 
-/*** Public Variables (Read Only) ***/
+/*** Public letiables (Read Only) ***/
 
 // Global timer used for animations; grows over time
 // Measured as fractions of seconds
-var TotalTime = 0.0;
+let TotalTime = 0.0;
 
 // Camera parameters
-var CameraPos = {x: 0, y: 0, z:0};
-var RatioConst = 800;//320
+let CameraPos = {x: 0, y: 0, z:0};
+let RatioConst = 800;//320
 
 // Target frames per second, measured in fractions of seconds
-var TargetFrameTime = 1.0 / 60.0;
+let TargetFrameTime = 1.0 / 60.0;
 
 // Global canvas width and heights
-var CanvasWidth;
-var CanvasHeight;
+let CanvasWidth;
+let CanvasHeight;
 
 // Global screen centers
-var CenterX;
-var CenterY;
+let CenterX;
+let CenterY;
 
-/*** Internal Functions & Variables ***/
+/*** Internal Functions & letiables ***/
 
 // FPS counter, refresh rate, and internal timer
-var FrameRateTime = 0;        // Seconds elapsed since last FPS post
-var FrameRateCount = 0;       // Number of frames since last FPS post
-var FrameRateRefresh = 1;     // Time interval between each FPS post
+let FrameRateTime = 0;        // Seconds elapsed since last FPS post
+let FrameRateCount = 0;       // Number of frames since last FPS post
+let FrameRateRefresh = 1;     // Time interval between each FPS post
 
 // Global canvas and graphics handle
-var CanvasHandle = null;
-var ContextHandle = null;
+let CanvasHandle = null;
+let ContextHandle = null;
 
 // Backbuffer canvas handle
-var BackCanvasHandle = null;
-var BackContextHandle = null;
+let BackCanvasHandle = null;
+let BackContextHandle = null;
 
 // Main application entry point; this MUST be called before any other functions
 // Calls the user overloaded "Init(...)" function and starts
@@ -92,7 +92,7 @@ function Main() {
 function RenderLoop()
 {
     // Start timing this render cycle
-    var StartTime = new Date();
+    let StartTime = new Date();
 
     // Clear backbuffer
     BackContextHandle.clearRect(0, 0, CanvasWidth, CanvasHeight);
@@ -108,16 +108,16 @@ function RenderLoop()
 
     // Swap the backbuffer with the frontbuffer
     // We take the contents of the backbuffer and draw onto the front buffer
-    var ImageData = BackContextHandle.getImageData(0, 0, CanvasWidth, CanvasHeight);
+    let ImageData = BackContextHandle.getImageData(0, 0, CanvasWidth, CanvasHeight);
     ContextHandle.putImageData(ImageData, 0, 0);
 
     // End time
-    var EndTime = new Date();
+    let EndTime = new Date();
 
     // Measure the difference
     // Note that "value of" returns millis, we divide back into seconds
-    var TimeElapsed = (EndTime.valueOf() - StartTime.valueOf()) / 1000;
-    var SleepTime = TargetFrameTime - TimeElapsed;
+    let TimeElapsed = (EndTime.valueOf() - StartTime.valueOf()) / 1000;
+    let SleepTime = TargetFrameTime - TimeElapsed;
 
     // If target sleep time is negative, simply don't sleep
     // This is in cases where we take longer than intended to render a scene
@@ -125,14 +125,14 @@ function RenderLoop()
         SleepTime = 0;
 
     // Calculate the cycle time of how long it took to execute this frame
-    var CycleTime = TimeElapsed + SleepTime;
+    let CycleTime = TimeElapsed + SleepTime;
 
     // Calculate FPS when needed
     FrameRateTime += CycleTime;
     if (FrameRateTime >= FrameRateRefresh)
     {
         // Post FPS
-        var FPS = FrameRateCount / FrameRateRefresh;
+        let FPS = FrameRateCount / FrameRateRefresh;
         document.getElementById("FPSTextBox").innerHTML = FPS + " / " + (1 / TargetFrameTime);
 
         // Reset time and frame count
@@ -155,7 +155,7 @@ function RenderLoop()
 function RenderPoint(x, y, width, color)
 {
     // Shortext context handle
-    var ctx = BackContextHandle;
+    let ctx = BackContextHandle;
 
     // Save context
     ctx.save();
@@ -179,7 +179,7 @@ function RenderPoint(x, y, width, color)
 function RenderLine(x1, y1, x2, y2, width, color)
 {
     // Shortext context handle
-    var ctx = BackContextHandle;
+    let ctx = BackContextHandle;
 
     // Save context
     ctx.save();
@@ -212,7 +212,7 @@ function RenderLine(x1, y1, x2, y2, width, color)
 function RenderTriangle(x1, y1, x2, y2, x3, y3, width, color)
 {
     // Shortext context handle
-    var ctx = BackContextHandle;
+    let ctx = BackContextHandle;
 
     // Save context
     ctx.save();
@@ -245,7 +245,7 @@ function RenderTriangle(x1, y1, x2, y2, x3, y3, width, color)
 // Render a triangle given three points, a width, and a color
 function RenderFillTriangle(x1, y1, x2, y2, x3, y3, width, color) {
     // Shortext context handle
-    var ctx = BackContextHandle;
+    let ctx = BackContextHandle;
 
     // Save context
     ctx.save();
