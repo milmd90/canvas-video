@@ -151,6 +151,52 @@ function RenderLoop()
 
 /*** Graphics Primitive Wrappers ***/
 
+
+
+
+
+
+function drawCircle(x, y, size, color) {
+    var f = 1;
+    var d = 2 * Math.pi / f;
+    var r = 2 * size;
+    var l = document.getElementById("length").value / 100 * Math.pi;
+
+
+    // Shortext context handle
+    let ctx = BackContextHandle;
+
+    // Save context
+    ctx.save();
+
+    ctx.beginPath();
+    ctx.arc(x, y, 100, 0, 2*Math.pi);
+    ctx.strokeStyle = color;
+    ctx.stroke();
+
+    ctx.strokeStyle = color;
+    for (n = 0; n < f; n++) {
+        var i = r*Math.sin(d*n);
+        var j = r*Math.cos(d*n);
+        var s = Math.pi/2-d*n;
+
+        ctx.beginPath();
+        ctx.arc(x+i,y+j,r,s-l,s+l);
+        ctx.stroke();
+    }
+
+    // Revert context
+    ctx.restore();
+}
+
+
+
+
+
+
+
+
+
 // Render a point given a point and a color
 function RenderPoint(x, y, width, color)
 {
@@ -171,8 +217,6 @@ function RenderPoint(x, y, width, color)
 
     // Revert context
     ctx.restore();
-
-    // Done rendering line
 }
 
 // Render a line given two points, a width, and a color
@@ -204,8 +248,6 @@ function RenderLine(x1, y1, x2, y2, width, color)
 
     // Revert context
     ctx.restore();
-
-    // Done rendering line
 }
 
 // Render a triangle given three points, a width, and a color
@@ -238,8 +280,6 @@ function RenderTriangle(x1, y1, x2, y2, x3, y3, width, color)
 
     // Revert context
     ctx.restore();
-
-    // Done rendering triangle
 }
 
 // Render a triangle given three points, a width, and a color
@@ -271,8 +311,6 @@ function RenderFillTriangle(x1, y1, x2, y2, x3, y3, width, color) {
 
     // Revert context
     ctx.restore();
-
-    // Done rendering triangle
 }
 
 // Render a checkered background

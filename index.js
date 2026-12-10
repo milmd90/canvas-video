@@ -11,13 +11,12 @@ function Init() {
     //Initialize letiables
     $canvas = $("#myCanvas");
     $window = $(window);
-    CameraPos = {x:0, y:0, z:-100}
 
-    initalizeSolarSystem();
+    initalizeObjects();
 } 
 
 
-function initalizeSolarSystem() {
+function initalizeObjects() {
     let SolarSystem = [
         {n:"Sun",     size:76.70, radius:0.1,  color:{R:255,G:255,B:0}},
         {n:"Mercury", size:0.267, radius:1.9,  color:{R:255,G:0  ,B:0}},
@@ -33,7 +32,7 @@ function initalizeSolarSystem() {
     for (let i = 0; i < SolarSystem.length; i++) {
         const planet = SolarSystem[i];
         const {size, radius, color} = planet;
-        makeSphere(
+        createCircle(
             Math.log(size+1)/Math.LN10, 
             radius,
             color
@@ -54,51 +53,18 @@ function renderObjects() {
     // Render the background
     RenderBackground(0, 0, 0);
 
-    // Create an on-screen point list we will be working with
-    let pointList = new Array();
-
     // For each object
     for (let n = 0; n < Objects.length; n++) {
         const object = Objects[n];
-        const {v:vertices, f:faces, radius, color} = object;
-        const xOffset = radius * Math.cos(TotalTime);
-        const yOffset = radius * Math.sin(TotalTime);
+        const {type, size, radius, color} = object;
 
-        // For each vertex point
-        for (let i = 0; i < vertices.length; i++) {
-            // The resulting vertex point we are working on
-            const vertex = vertices[i];
-            // Note that we are creating a new object, not making a copy-reference
-            let WorkingVertex = { x: vertex.x, y: vertex.y, z: vertex.z };
+        switch (type) {
+            case "circle":
+                const xOffset = radius * Math.cos(TotalTime) + 400;
+                const yOffset = radius * Math.sin(TotalTime) + 300;
 
-            //Adjust for orbit
-            WorkingVertex.x += xOffset;
-            WorkingVertex.y += yOffset;
-
-            // Apply camera translation
-            WorkingVertex.x -= CameraPos.x;
-            WorkingVertex.y -= CameraPos.y;
-            WorkingVertex.z -= CameraPos.z;
-
-            // Convert from x,y,z to x,y
-            // This is called a projection transform
-            // We are projecting from 3D back to 2D
-            let ScreenX = (RatioConst * (WorkingVertex.x)) / WorkingVertex.z;
-            let ScreenY = (RatioConst * (WorkingVertex.y)) / WorkingVertex.z;
-
-            // Save this on-screen position to render the line locations
-            pointList[i] = {x:CenterX + ScreenX, y:CenterY + ScreenY};
-        }
-
-        // For each face
-        for (let i = 0; i < faces.length; i++) {
-            // Find the four points we are working on
-            let pointA = pointList[faces[i].a];
-            let pointB = pointList[faces[i].b];
-            let pointC = pointList[faces[i].c];
-
-            // Render the face by looking up our vertex list
-            RenderFillTriangle(pointA.x, pointA.y, pointB.x, pointB.y, pointC.x, pointC.y, 1, color);
+                drawCircle(xOffset, yOffset, size, color);
+                break;
         }
     }
 }
@@ -155,31 +121,6 @@ function renderObjects() {
 //     let c = document.getElementById("myCanvas");
 //     let ctx = c.getContext("2d");
 //     ctx.clearRect(0, 0, document.getElementById("myCanvas").width, document.getElementById("myCanvas").height);
-// }
-
-
-
-// function drawCircle() {
-//     let f = document.getElementById("number").value;
-//     let d = 2 * pi / f;
-//     let r = 2 * document.getElementById("radius").value;
-//     let l = document.getElementById("length").value / 100 * pi;
-
-//     ctx.beginPath();
-//     ctx.arc(x,y,100,0,2*pi);
-//     ctx.strokeStyle = document.getElementById("color").value;
-//     ctx.stroke();
-
-//     ctx.strokeStyle = document.getElementById("color").value;
-//     for (n = 0; n < f; n++) {
-//         let i = r*Math.sin(d*n);
-//         let j = r*Math.cos(d*n);
-//         let s = pi/2-d*n;
-
-//         ctx.beginPath();
-//         ctx.arc(x+i,y+j,r,s-l,s+l);
-//         ctx.stroke();
-//     }
 // }
 
 // function drawSquare() {
