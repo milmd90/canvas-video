@@ -1,28 +1,3 @@
-/***************************************************************
-
- 3D Tutorial - Core S2 Software Solutions -Copyright 2012
- Learn more at www.cores2.com
-
- This source file is developed and maintained by:
-   + Jeremy Bridon jbridon@cores2.com
-
- File:
-   main.js
-
- Description:
-   Main application entry point; connects to the canvas HTML 5
-   element and starts the rendering cycle, managing performance
-   and throttling as needed. Also does double-buffering by creating
-   and swapping an internal Canvas buffer.
-
-   To interface with this, you must create another JavaScript
-   file that implements the "Init()" and "RenderScene()"
-   functions.
-
-***************************************************************/
-
-/*** Public letiables (Read Only) ***/
-
 // Global timer used for animations; grows over time
 // Measured as fractions of seconds
 let TotalTime = 0.0;
@@ -42,7 +17,7 @@ let CanvasHeight;
 let CenterX;
 let CenterY;
 
-/*** Internal Functions & letiables ***/
+/*** Internal Functions & Variables ***/
 
 // FPS counter, refresh rate, and internal timer
 let FrameRateTime = 0;        // Seconds elapsed since last FPS post

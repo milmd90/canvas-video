@@ -9,7 +9,7 @@ $( document ).ready(function() {
 });
 
 function Init() {
-    //Initialize letiables
+    //Initialize Variables
     $canvas = $("#myCanvas");
     $window = $(window);
 }
