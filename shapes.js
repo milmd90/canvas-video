@@ -105,7 +105,7 @@ let SphereFaces =
     { a:7, b:4, c:13, i:24 }
 ];
 
-function makeSphere(size, radius, theta, orbit, w, deg, color) {
+function makeSphere(size, radius, deg, color) {
     let newFaces = SphereFaces.slice();
     let newVertex = SphereVertex.slice();
     addSphereFaces(newFaces, newVertex, deg);
@@ -117,7 +117,7 @@ function makeSphere(size, radius, theta, orbit, w, deg, color) {
         newVertex[n] = {x:i, y:j, z:k};
     }
 
-    Objects.push({v:newVertex, f:newFaces, r:radius, theta:theta, rev:orbit, w:w, c:color});
+    Objects.push({v:newVertex, f:newFaces, radius, color});
 }
 
 function addSphereFaces(newFaces, newVertex, deg) {

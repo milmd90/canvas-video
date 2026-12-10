@@ -13,10 +13,19 @@ function Init() {
     $window = $(window);
     CameraPos = {x:0, y:0, z:-100}
 
-    makeSolarSystem();
+    initalizeSolarSystem();
 } 
 
 function RenderScene() {
+    stepObjects();
+    renderObjects();
+} 
+
+function stepObjects() {
+
+}
+
+function renderObjects() {
     // Render the background
     RenderBackground(0,0,0);
 
@@ -25,22 +34,18 @@ function RenderScene() {
 
     // For each object
     for (let n = 0; n < Objects.length; n++) {
-        let CVertex = Objects[n].v;
-        let CFaces  = Objects[n].f;
-        let r       = Objects[n].r;
-        let theta   = Objects[n].theta;
-        let rev     = Objects[n].rev;
-        let color   = Objects[n].c;
+        const object = Objects[n];
+        const {v:CVertex, f:CFaces, radius, color} = object;
 
         // For each vertex point
         for (let i = 0; i < CVertex.length; i++) {
             // The resulting vertex point we are working on
             // Note that we are creating a new object, not making a copy-reference
-            let WorkingVertex = { x:CVertex[i].x, y:CVertex[i].y, z:CVertex[i].z };
+            let WorkingVertex = { x: CVertex[i].x, y: CVertex[i].y, z: CVertex[i].z };
 
             //Adjust for orbit
-            let x = r * Math.cos(theta + rev * TotalTime);
-            let y = r * Math.sin(theta + rev * TotalTime);
+            let x = radius * Math.cos( radius * TotalTime);
+            let y = radius * Math.sin( radius * TotalTime);
             WorkingVertex.x += x;
             WorkingVertex.y += y;
 
@@ -70,35 +75,28 @@ function RenderScene() {
             RenderFillTriangle(PointA.x, PointA.y, PointB.x, PointB.y, PointC.x, PointC.y, 1, color);
         }
     }
-} 
+}
 
-
-
-function makeSolarSystem() {
+function initalizeSolarSystem() {
 
     let SolarSystem = [
-        {n:"Sun",     size:76.70, radius:0.0,  o:0, what:0, color:{R:255,G:255,B:0}},
-        {n:"Mercury", size:0.267, radius:1.9,  o:0, what:0, color:{R:255,G:0  ,B:0}},
-        {n:"Venus",   size:0.664, radius:3.6,  o:0, what:0, color:{R:0  ,G:255,B:0}},
-        {n:"Earth",   size:0.669, radius:5.0,  o:0, what:0, color:{R:0  ,G:0  ,B:255}},
-        {n:"Mars",    size:0.371, radius:7.6,  o:0, what:0, color:{R:255,G:0  ,B:0}},
-        {n:"Jupiter", size:7.658, radius:25.9, o:0, what:0, color:{R:255,G:50 ,B:0}},
-        {n:"Saturn",  size:6.391, radius:47.5, o:0, what:0, color:{R:255,G:100,B:0}},
-        {n:"Uranus",  size:2.576, radius:95.4, o:0, what:0, color:{R:0  ,G:255,B:255}},
-        {n:"Neptune", size:2.494, radius:150,  o:0, what:0, color:{R:0  ,G:255,B:255}}
+        {n:"Sun",     size:76.70, radius:0.1,  color:{R:255,G:255,B:0}},
+        {n:"Mercury", size:0.267, radius:1.9,  color:{R:255,G:0  ,B:0}},
+        {n:"Venus",   size:0.664, radius:3.6,  color:{R:0  ,G:255,B:0}},
+        {n:"Earth",   size:0.669, radius:5.0,  color:{R:0  ,G:0  ,B:255}},
+        {n:"Mars",    size:0.371, radius:7.6,  color:{R:255,G:0  ,B:0}},
+        {n:"Jupiter", size:7.658, radius:25.9, color:{R:255,G:50 ,B:0}},
+        {n:"Saturn",  size:6.391, radius:47.5, color:{R:255,G:100,B:0}},
+        {n:"Uranus",  size:2.576, radius:95.4, color:{R:0  ,G:255,B:255}},
+        {n:"Neptune", size:2.494, radius:150,  color:{R:0  ,G:255,B:255}}
     ];
 
-    const sizeofSun = SolarSystem[0].size;
     for (let i = 0; i < SolarSystem.length; i++) {
         const planet = SolarSystem[i];
         const {size, radius, color} = planet;
-        const orbit = (i === 0) ? 0 : 5*Math.sqrt(sizeofSun/Math.pow(radius,3));
         makeSphere(
             Math.log(size+1)/Math.LN10, 
             radius, 
-            0, 
-            Speed*orbit, 
-            Speed*planet.what, 
             Math.ceil(Math.log(size+1)/Math.LN10), 
             color
         );
