@@ -151,6 +151,39 @@ function RenderLoop()
 
 /*** Graphics Primitive Wrappers ***/
 
+
+
+
+
+
+function drawCircle(x, y, size, color) 
+{
+    let ctx = BackContextHandle;
+
+    ctx.save();
+
+    const radius = Math.max(Number(size) || 0, 1);
+    ctx.beginPath();
+    ctx.arc(x, y, radius, 0, 2 * Math.PI);
+
+    if (color !== undefined) {
+        ctx.fillStyle = "rgb(" + color.R + "," + color.G + "," + color.B + ")";
+    } else {
+        ctx.fillStyle = "rgb(0, 0, 0)";
+    }
+
+    ctx.fill();
+    ctx.restore();
+}
+
+
+
+
+
+
+
+
+
 // Render a point given a point and a color
 function RenderPoint(x, y, width, color)
 {
@@ -171,8 +204,6 @@ function RenderPoint(x, y, width, color)
 
     // Revert context
     ctx.restore();
-
-    // Done rendering line
 }
 
 // Render a line given two points, a width, and a color
@@ -204,8 +235,6 @@ function RenderLine(x1, y1, x2, y2, width, color)
 
     // Revert context
     ctx.restore();
-
-    // Done rendering line
 }
 
 // Render a triangle given three points, a width, and a color
@@ -238,8 +267,6 @@ function RenderTriangle(x1, y1, x2, y2, x3, y3, width, color)
 
     // Revert context
     ctx.restore();
-
-    // Done rendering triangle
 }
 
 // Render a triangle given three points, a width, and a color
@@ -271,8 +298,6 @@ function RenderFillTriangle(x1, y1, x2, y2, x3, y3, width, color) {
 
     // Revert context
     ctx.restore();
-
-    // Done rendering triangle
 }
 
 // Render a checkered background
