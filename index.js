@@ -18,7 +18,7 @@ function Init() {
 
 function initalizeObjects() {
     let SolarSystem = [
-        {n:"Sun",     size:76.70, radius:0.1,  color:{R:255,G:255,B:0}},
+        {n:"Sun",     size:10.70, radius:0.0,  color:{R:255,G:255,B:0}},
         {n:"Mercury", size:0.267, radius:1.9,  color:{R:255,G:0  ,B:0}},
         {n:"Venus",   size:0.664, radius:3.6,  color:{R:0  ,G:255,B:0}},
         {n:"Earth",   size:0.669, radius:5.0,  color:{R:0  ,G:0  ,B:255}},
@@ -33,7 +33,7 @@ function initalizeObjects() {
         const planet = SolarSystem[i];
         const {size, radius, color} = planet;
         createCircle(
-            Math.log(size+1)/Math.LN10, 
+            size, 
             radius,
             color
         );
