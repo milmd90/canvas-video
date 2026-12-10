@@ -1,14 +1,8 @@
 var $canvas;
 var $window;
-var CameraPos = {x:0, y:0, z:-100};
-var CameraRot = {x: 0, y: 0, z: 0};
-var CameraChange = {x:0, y:0, z:0};
-// var RatioConst = 320;
-var Speed = 1;
 var Objects = [];
+var Speed = 1;
 var timer;
-
-var mousewheelevt = (/Firefox/i.test(navigator.userAgent)) ? "DOMMouseScroll" : "mousewheel"; //FF doesn't recognize mousewheel as of FF3.x
 
 $( document ).ready(function() {
     Main();
@@ -18,47 +12,9 @@ function Init() {
     //Initialize variables
     $canvas = $("#myCanvas");
     $window = $(window);
-
-    console.log('CameraPos '+JSON.stringify(CameraPos));
-    console.log('CameraRot '+JSON.stringify(CameraRot));
-    console.log('CameraChange '+JSON.stringify(CameraChange));
-    console.log('RatioConst '+RatioConst);
-    console.log('Speed '+Speed);
+    CameraPos = {x:0, y:0, z:-100}
 
     makeSolarSystem();
-
-    $canvas
-        .mousedown(function(e) {
-            console.log('mousedown', e);
-            var init_x = e.pageX;
-            var init_y = e.pageY;
-
-            $window.mousemove(function(e) {
-                CameraChange.x = e.pageY - init_y;
-                CameraChange.y = e.pageX - init_x;
-            });
-
-            console.log('CameraChange '+JSON.stringify(CameraChange));
-
-            return false;
-        })
-        .mouseup(function() {
-            $window.unbind("mousemove");
-            CameraChange.x = 0;
-            CameraChange.y = 0;
-            return false;
-        });
-
-    $canvas.bind(mousewheelevt, function(e){
-        var evt = window.event || e; //equalize event object
-        evt = evt.originalEvent ? evt.originalEvent : evt; //convert to originalEvent if possible
-        var delta = evt.detail ? evt.detail*(-40) : evt.wheelDelta; //check for detail first, because it is used by Opera and FF
-        if (delta > 1) {
-            CameraPos.z -= 3;
-        } else {
-            CameraPos.z += 3;
-        }
-    });
 } 
 
 function RenderScene() {
@@ -66,12 +22,12 @@ function RenderScene() {
     TotalTime += .01;
 
     // Render the background
-    RenderBackground(0,0,0);//ContextHandle
+    RenderBackground(0,0,0);
 
     // Create an on-screen point list we will be working with
     var PointList = new Array();
 
-    //For each object
+    // For each object
     for (var n = 0; n < Objects.length; n++) {
         var CVertex = Objects[n].v;
         var CFaces  = Objects[n].f;
@@ -87,38 +43,11 @@ function RenderScene() {
             // Note that we are creating a new object, not making a copy-reference
             var WorkingVertex = { x:CVertex[i].x, y:CVertex[i].y, z:CVertex[i].z };
 
-            // Adjust for object rotation
-            var cos = Math.cos(w * TotalTime);
-            var sin = Math.sin(w * TotalTime);
-            var temp = {x:WorkingVertex.x, y:WorkingVertex.y};
-            WorkingVertex.x = (temp.x*cos - temp.y*sin);
-            WorkingVertex.y = (temp.x*sin + temp.y*cos);
-
             //Adjust for orbit
             var x = r * Math.cos(theta + rev * TotalTime);
             var y = r * Math.sin(theta + rev * TotalTime);
             WorkingVertex.x += x;
             WorkingVertex.y += y;
-
-            //Adjust for camera rotation
-            var cosX = Math.cos(CameraRot.x);
-            var cosY = Math.cos(CameraRot.y);
-            var cosZ = Math.cos(CameraRot.z);
-            var sinX = Math.sin(CameraRot.x);
-            var sinY = Math.sin(CameraRot.y);
-            var sinZ = Math.sin(CameraRot.z);
-
-            var Temp = WorkingVertex.z;
-            WorkingVertex.z = -WorkingVertex.x * sinY - WorkingVertex.z * cosY;
-            WorkingVertex.x = -WorkingVertex.x * cosY + Temp * sinY;
-
-            Temp = WorkingVertex.z;
-            WorkingVertex.z = -WorkingVertex.y * sinX + WorkingVertex.z * cosX;
-            WorkingVertex.y = WorkingVertex.y * cosX + Temp * sinX;
-
-            Temp = WorkingVertex.x;
-            WorkingVertex.x = WorkingVertex.x * cosZ - WorkingVertex.y * sinZ;
-            WorkingVertex.y = WorkingVertex.y * cosZ + Temp * sinZ;
 
             // Apply camera translation
             WorkingVertex.x -= CameraPos.x;
