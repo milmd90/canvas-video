@@ -13,40 +13,67 @@
 
     <body>
         <div id="view">
-            <table id="egg" border="0">
-                <tr>
-                    <td colspan="7">Shape: </td>
-                    <td><input id="shapeLock" type="checkbox"></td>
-                </tr><tr id="shapes">
-                    <td colspan="2"><input type="radio" name="shape" value="circle">Circle</td>
-                    <td colspan="2"><input type="radio" name="shape" value="square">Square</td>
-                    <td colspan="2"><input type="radio" name="shape" value="bezier">Bezier</td>
-                </tr><tr>
-                    <td colspan="2">Number: </td>
-                    <td colspan="2">Radius: </td>
-                    <td colspan="2">Side Length: </td>
-                    <td colspan="2">Color: </td>
-                </tr><tr>
-                    <td><input id="number" type="number" min="0" max="50" size=10 autocomplete="off"></td>
-                    <td><input id="numLock" type="checkbox"></td>
-                    <td><input id="radius" type="number" step="1" min="0" max="100" size=10 autocomplete="off"></td>
-                    <td><input id="radiusLock" type="checkbox"></td>
-                    <td><input id="length" type="number" step="1" min="0" max="100" size=10 autocomplete="off"></td>
-                    <td><input id="lengthLock" type="checkbox"></td>
-                    <td><input id="color" type="text" size=6 autocomplete="off" onkeypress="matchColor()"></td>
-                    <td><input id="colorLock" type="checkbox"></td>
-                </tr><tr>
-                    <td colspan=8 class="center">
-                        <button class="small" onclick="design()">Draw</button>
-                        <button class="small" onclick="randomize()">Random</button>
-                        <button class="small" id ="contDraw" onclick="contDesign()">Auto</button>
-                        <button class="small" onclick="erase()">Clear</button>
-                    </td>
-                </tr>
-            </table><br>
+            <div id="egg" class="controls">
+                <div class="control-heading">
+                    <span class="heading-label">Shape:</span>
+                    <input id="shapeLock" type="checkbox" aria-label="Lock shape">
+                </div>
 
-            <canvas id="myCanvas" width="800" height="600"></canvas>
-            Frames per Second: <div id="FPSTextBox"/>
+                <div id="shapes" class="shape-options">
+                    <label class="option"><input type="radio" name="shape" value="circle">Circle</label>
+                    <label class="option"><input type="radio" name="shape" value="square">Square</label>
+                    <label class="option"><input type="radio" name="shape" value="bezier">Bezier</label>
+                </div>
+
+                <div class="control-grid">
+                    <div class="control-field">
+                        <label for="number">Number:</label>
+                        <div class="input-row">
+                            <input id="number" type="number" min="0" max="50" autocomplete="off">
+                            <input id="numLock" type="checkbox" aria-label="Lock number">
+                        </div>
+                    </div>
+
+                    <div class="control-field">
+                        <label for="radius">Radius:</label>
+                        <div class="input-row">
+                            <input id="radius" type="number" step="1" min="0" max="100" autocomplete="off">
+                            <input id="radiusLock" type="checkbox" aria-label="Lock radius">
+                        </div>
+                    </div>
+
+                    <div class="control-field">
+                        <label for="length">Side Length:</label>
+                        <div class="input-row">
+                            <input id="length" type="number" step="1" min="0" max="100" autocomplete="off">
+                            <input id="lengthLock" type="checkbox" aria-label="Lock side length">
+                        </div>
+                    </div>
+
+                    <div class="control-field">
+                        <label for="color">Color:</label>
+                        <div class="input-row">
+                            <input id="color" type="text" autocomplete="off" onkeypress="matchColor()">
+                            <input id="colorLock" type="checkbox" aria-label="Lock color">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="button-row">
+                    <button class="small" onclick="design()">Draw</button>
+                    <button class="small" onclick="randomize()">Random</button>
+                    <button class="small" id="contDraw" onclick="contDesign()">Auto</button>
+                    <button class="small" onclick="erase()">Clear</button>
+                </div>
+            </div>
+
+            <div class="canvas-section">
+                <canvas id="myCanvas" width="800" height="600"></canvas>
+                <div class="fps-row">
+                    <span>Frames per Second:</span>
+                    <span id="FPSTextBox"></span>
+                </div>
+            </div>
         </div>
     </body>
 </html>

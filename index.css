@@ -1,0 +1,110 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 20px;
+    font-family: Arial, sans-serif;
+}
+
+#view {
+    max-width: 960px;
+    margin: 0 auto;
+}
+
+.controls {
+    margin-bottom: 16px;
+}
+
+.control-heading,
+.shape-options,
+.control-grid,
+.input-row,
+.button-row,
+.canvas-section,
+.fps-row {
+    display: flex;
+}
+
+.control-heading,
+.input-row,
+.button-row,
+.fps-row {
+    align-items: center;
+}
+
+.control-heading {
+    gap: 8px;
+    margin-bottom: 8px;
+}
+
+.heading-label {
+    font-weight: bold;
+}
+
+.shape-options {
+    gap: 16px;
+    margin-bottom: 12px;
+}
+
+.option {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.control-grid {
+    gap: 12px;
+}
+
+.control-field {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.input-row {
+    gap: 6px;
+}
+
+input[type="number"],
+input[type="text"] {
+    width: 100%;
+    padding: 6px;
+}
+
+.button-row {
+    justify-content: center;
+    gap: 8px;
+    margin-top: 12px;
+}
+
+.small {
+    padding: 6px 10px;
+}
+
+.canvas-section {
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+}
+
+#myCanvas {
+    max-width: 100%;
+    height: auto;
+}
+
+.fps-row {
+    gap: 6px;
+}
+
+@media (max-width: 760px) {
+    .control-grid {
+        flex-wrap: wrap;
+    }
+
+    .control-field {
+        min-width: 200px;
+    }
+}
