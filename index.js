@@ -1,5 +1,6 @@
 let $canvas;
 let $window;
+let Trails = [];
 let Objects = [];
 let Speed = 1;
 
@@ -18,52 +19,63 @@ function Init() {
 
 function initalizeObjects() {
     const circles = [
-        {size:10.70, radius:0.0,  color:{R:255,G:255,B:0}},
-        {size:0.267, radius:1.9,  color:{R:255,G:0  ,B:0}},
-        {size:0.664, radius:3.6,  color:{R:0  ,G:255,B:0}},
-        {size:0.669, radius:5.0,  color:{R:0  ,G:0  ,B:255}},
-        {size:0.371, radius:7.6,  color:{R:255,G:0  ,B:0}},
-        {size:7.658, radius:25.9, color:{R:255,G:50 ,B:0}},
-        {size:6.391, radius:47.5, color:{R:255,G:100,B:0}},
-        {size:2.576, radius:95.4, color:{R:0  ,G:255,B:255}},
-        {size:2.494, radius:150,  color:{R:0  ,G:255,B:255}}
+        {size:1, radius:0,  color:{R:255,G:255,B:0}},
+        {size:2, radius:5,  color:{R:255,G:0  ,B:0}},
+        {size:3, radius:10,  color:{R:0  ,G:255,B:0}},
+        {size:4, radius:15,  speed: 2,color:{R:0  ,G:0  ,B:255}},
+        {size:5, radius:20,  color:{R:255,G:0  ,B:0}},
+        {size:6, radius:25, color:{R:255,G:50 ,B:0}},
+        {size:7, radius:49, color:{R:255,G:100,B:0}},
+        {size:8, radius:95.4, color:{R:0  ,G:255,B:255}},
+        {size:9, radius:150,  }
     ];
 
     for (let i = 0; i < circles.length; i++) {
-        const circle = circles[i];
-        const {size, radius, color} = circle;
-        createCircle(
-            size, 
-            radius,
-            color
-        );
+        createCircle(circles[i]);
     }
 }
 
 function RenderScene() {
-    stepObjects();
-    renderObjects();
+    updateTrails();
+    render();
 } 
 
-function stepObjects() {
-
-}
-
-function renderObjects() {
-    // Render the background
-    RenderBackground(0, 0, 0);
-
+function updateTrails() {
     // For each object
     for (let n = 0; n < Objects.length; n++) {
-        const object = Objects[n];
-        const {type, size, radius, color} = object;
+        const {type, size, radius, speed, theta, color} = Objects[n];
 
         switch (type) {
             case "circle":
-                const xOffset = radius * Math.cos(TotalTime);
-                const yOffset = radius * Math.sin(TotalTime);
+                const x = radius * Math.cos(TotalTime*speed+theta);
+                const y = radius * Math.sin(TotalTime*speed+theta);
 
-                drawCircle(xOffset, yOffset, size, color);
+                Trails.push({type, x, y, size, color});
+                break;
+            default:
+                console.warn("Unknown object type: " + type);
+                break;
+        }
+    }
+    if (Trails.length > 1000) {
+        Trails.splice(0, Trails.length - 1000);
+    }   
+}
+
+function render() {
+    // Render the background
+    RenderBackground(0, 0, 0);
+
+    // For each trail
+    for (let n = 0; n < Trails.length; n++) {
+        const {type, x, y, size, color} = Trails[n];
+
+        switch (type) {
+            case "circle":
+                drawCircle({x, y, size, color});
+                break;
+            default:
+                console.warn("Unknown object type: " + type);
                 break;
         }
     }

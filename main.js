@@ -160,7 +160,7 @@ function RenderLoop()
 
 
 
-function drawCircle(xOffset, yOffset, size, color) 
+function drawCircle({x:xOffset, y:yOffset, size, color}) 
 {
     const x = xOffset + 400;
     const y = yOffset + 400;
