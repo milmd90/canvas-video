@@ -66,8 +66,9 @@ function Main() {
     ContextHandle = CanvasHandle.getContext("2d");
 
     // Get the canvas size
-    CanvasWidth = ContextHandle.canvas.clientWidth;
-    CanvasHeight = ContextHandle.canvas.clientHeight;
+    // Get the intrinsic canvas bitmap size, not the CSS display size
+    CanvasWidth = CanvasHandle.width;
+    CanvasHeight = CanvasHandle.height;
 
     // Get the canvas center
     CenterX = CanvasWidth / 2;
@@ -307,6 +308,6 @@ function RenderFillTriangle(x1, y1, x2, y2, x3, y3, width, color) {
 
 // Render a checkered background
 function RenderBackground(r, g, b) {
-    BackContextHandle.fillStyle = "{R:"+r+",G:"+g+",B:"+b+"}";
-    BackContextHandle.fillRect(0, 0, CanvasWidth, CanvasHeight);
+    BackContextHandle.fillStyle = "rgb(" + r + "," + g + "," + b + ")";
+    BackContextHandle.fillRect(0, 0, BackCanvasHandle.width, BackCanvasHandle.height);
 }
