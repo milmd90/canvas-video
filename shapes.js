@@ -105,9 +105,11 @@ let SphereFaces =
     { a:7, b:4, c:13, i:24 }
 ];
 
-function makeSphere(size, radius, deg, color) {
+function makeSphere(size, radius, color) {
     let newFaces = SphereFaces.slice();
     let newVertex = SphereVertex.slice();
+
+    const deg = Math.ceil(Math.log(size+1)/Math.LN10); 
     addSphereFaces(newFaces, newVertex, deg);
     for (let n = 0; n < newVertex.length; n++) {
         let v = newVertex[n];

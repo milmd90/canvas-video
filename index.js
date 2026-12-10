@@ -16,69 +16,8 @@ function Init() {
     initalizeSolarSystem();
 } 
 
-function RenderScene() {
-    stepObjects();
-    renderObjects();
-} 
-
-function stepObjects() {
-
-}
-
-function renderObjects() {
-    // Render the background
-    RenderBackground(0,0,0);
-
-    // Create an on-screen point list we will be working with
-    let PointList = new Array();
-
-    // For each object
-    for (let n = 0; n < Objects.length; n++) {
-        const object = Objects[n];
-        const {v:CVertex, f:CFaces, radius, color} = object;
-
-        // For each vertex point
-        for (let i = 0; i < CVertex.length; i++) {
-            // The resulting vertex point we are working on
-            // Note that we are creating a new object, not making a copy-reference
-            let WorkingVertex = { x: CVertex[i].x, y: CVertex[i].y, z: CVertex[i].z };
-
-            //Adjust for orbit
-            let x = radius * Math.cos( radius * TotalTime);
-            let y = radius * Math.sin( radius * TotalTime);
-            WorkingVertex.x += x;
-            WorkingVertex.y += y;
-
-            // Apply camera translation
-            WorkingVertex.x -= CameraPos.x;
-            WorkingVertex.y -= CameraPos.y;
-            WorkingVertex.z -= CameraPos.z;
-
-            // Convert from x,y,z to x,y
-            // This is called a projection transform
-            // We are projecting from 3D back to 2D
-            let ScreenX = (RatioConst * (WorkingVertex.x)) / WorkingVertex.z;
-            let ScreenY = (RatioConst * (WorkingVertex.y)) / WorkingVertex.z;
-
-            // Save this on-screen position to render the line locations
-            PointList[i] = {x:CenterX + ScreenX, y:CenterY + ScreenY};
-        }
-
-        // For each face
-        for (let i = 0; i < CFaces.length; i++) {
-            // Find the four points we are working on
-            let PointA = PointList[CFaces[i].a];
-            let PointB = PointList[CFaces[i].b];
-            let PointC = PointList[CFaces[i].c];
-
-            // Render the face by looking up our vertex list
-            RenderFillTriangle(PointA.x, PointA.y, PointB.x, PointB.y, PointC.x, PointC.y, 1, color);
-        }
-    }
-}
 
 function initalizeSolarSystem() {
-
     let SolarSystem = [
         {n:"Sun",     size:76.70, radius:0.1,  color:{R:255,G:255,B:0}},
         {n:"Mercury", size:0.267, radius:1.9,  color:{R:255,G:0  ,B:0}},
@@ -96,12 +35,74 @@ function initalizeSolarSystem() {
         const {size, radius, color} = planet;
         makeSphere(
             Math.log(size+1)/Math.LN10, 
-            radius, 
-            Math.ceil(Math.log(size+1)/Math.LN10), 
+            radius,
             color
         );
     }
 }
+
+function RenderScene() {
+    stepObjects();
+    renderObjects();
+} 
+
+function stepObjects() {
+
+}
+
+function renderObjects() {
+    // Render the background
+    RenderBackground(0, 0, 0);
+
+    // Create an on-screen point list we will be working with
+    let pointList = new Array();
+
+    // For each object
+    for (let n = 0; n < Objects.length; n++) {
+        const object = Objects[n];
+        const {v:vertices, f:faces, radius, color} = object;
+        const xOffset = radius * Math.cos(TotalTime);
+        const yOffset = radius * Math.sin(TotalTime);
+
+        // For each vertex point
+        for (let i = 0; i < vertices.length; i++) {
+            // The resulting vertex point we are working on
+            const vertex = vertices[i];
+            // Note that we are creating a new object, not making a copy-reference
+            let WorkingVertex = { x: vertex.x, y: vertex.y, z: vertex.z };
+
+            //Adjust for orbit
+            WorkingVertex.x += xOffset;
+            WorkingVertex.y += yOffset;
+
+            // Apply camera translation
+            WorkingVertex.x -= CameraPos.x;
+            WorkingVertex.y -= CameraPos.y;
+            WorkingVertex.z -= CameraPos.z;
+
+            // Convert from x,y,z to x,y
+            // This is called a projection transform
+            // We are projecting from 3D back to 2D
+            let ScreenX = (RatioConst * (WorkingVertex.x)) / WorkingVertex.z;
+            let ScreenY = (RatioConst * (WorkingVertex.y)) / WorkingVertex.z;
+
+            // Save this on-screen position to render the line locations
+            pointList[i] = {x:CenterX + ScreenX, y:CenterY + ScreenY};
+        }
+
+        // For each face
+        for (let i = 0; i < faces.length; i++) {
+            // Find the four points we are working on
+            let pointA = pointList[faces[i].a];
+            let pointB = pointList[faces[i].b];
+            let pointC = pointList[faces[i].c];
+
+            // Render the face by looking up our vertex list
+            RenderFillTriangle(pointA.x, pointA.y, pointB.x, pointB.y, pointC.x, pointC.y, 1, color);
+        }
+    }
+}
+
 
 
 
