@@ -8,12 +8,10 @@ body {
 }
 
 #view {
+    display: flex;
+    flex-direction: row;
     max-width: 960px;
     margin: 0 auto;
-}
-
-.controls {
-    margin-bottom: 16px;
 }
 
 .control-heading,
@@ -99,6 +97,20 @@ input[type="text"] {
     gap: 6px;
 }
 
+#instructions {
+    width: 320px;
+    min-height: 240px;
+    resize: vertical;
+    font-family: monospace;
+}
+
+.status-row {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin-top: 8px;
+}
+
 @media (max-width: 760px) {
     .control-grid {
         flex-wrap: wrap;
@@ -106,5 +118,13 @@ input[type="text"] {
 
     .control-field {
         min-width: 200px;
+    }
+
+    #view {
+        flex-direction: column;
+    }
+
+    #instructions {
+        width: 100%;
     }
 }
